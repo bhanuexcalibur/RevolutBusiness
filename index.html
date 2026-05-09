@@ -1,0 +1,2388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhanu Kumar · Product Marketing · Revolut Business</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+/* =====================================================
+   RESET
+===================================================== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --black:      #000000;
+  --black-1:    #0c0c0c;
+  --black-2:    #141414;
+  --black-3:    #1c1c1c;
+  --black-4:    #242424;
+  --black-5:    #2c2c2c;
+  --white:      #ffffff;
+  --w80:        rgba(255,255,255,0.80);
+  --w60:        rgba(255,255,255,0.60);
+  --w40:        rgba(255,255,255,0.40);
+  --w20:        rgba(255,255,255,0.20);
+  --w12:        rgba(255,255,255,0.12);
+  --w08:        rgba(255,255,255,0.08);
+  --w04:        rgba(255,255,255,0.04);
+  --lime:       #d4f344;
+  --lime-dim:   rgba(212,243,68,0.15);
+  --red:        #f54c2e;
+  --green:      #2db67d;
+  --blue:       #4b7bff;
+}
+
+html, body {
+  width: 100%; min-height: 100%;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient background glow — very subtle like Revolut */
+.bg-glow {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0;
+}
+.bg-glow::before {
+  content: '';
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(40,45,70,0.6) 0%, transparent 70%);
+  top: -200px; left: 50%; transform: translateX(-50%);
+  filter: blur(80px);
+  animation: glowPulse 8s ease-in-out infinite;
+}
+.bg-glow::after {
+  content: '';
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,243,68,0.04) 0%, transparent 70%);
+  bottom: 10%; right: 20%;
+  filter: blur(60px);
+  animation: glowPulse 12s ease-in-out infinite reverse;
+}
+@keyframes glowPulse {
+  0%,100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  50%      { opacity: 0.7; transform: translateX(-50%) scale(1.1); }
+}
+
+/* =====================================================
+   TOP BAR — revolut.com nav style
+===================================================== */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+.topbar.scrolled { border-bottom-color: var(--w12); }
+
+.topbar-logo {
+  display: flex; align-items: center; gap: 8px;
+  text-decoration: none;
+}
+.topbar-logo-r {
+  width: 30px; height: 30px;
+  background: var(--black);
+  border: 1px solid var(--w20);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.topbar-logo-r svg { width: 18px; height: 18px; }
+.topbar-logo-name {
+  font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: -0.02em;
+}
+.topbar-logo-tag {
+  font-size: 11px; font-weight: 600; color: var(--w40);
+  background: var(--w04); border: 1px solid var(--w08);
+  border-radius: 100px; padding: 2px 9px;
+}
+.topbar-logo-sep { width: 1px; height: 14px; background: var(--w20); margin: 0 4px; }
+.topbar-logo-for { font-size: 13px; color: var(--w40); font-weight: 400; }
+
+.topbar-right { display: flex; align-items: center; gap: 10px; }
+.topbar-resume {
+  font-size: 13px; font-weight: 500; color: var(--w60);
+  text-decoration: none; padding: 7px 16px;
+  border: 1px solid var(--w20); border-radius: 100px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.topbar-resume:hover { color: var(--white); border-color: var(--w40); }
+.topbar-cta {
+  font-size: 13px; font-weight: 600; color: var(--black);
+  background: var(--white); text-decoration: none;
+  padding: 8px 18px; border-radius: 100px;
+  transition: background 0.15s;
+}
+.topbar-cta:hover { background: rgba(255,255,255,0.88); }
+
+/* =====================================================
+   HERO — stripped minimal
+===================================================== */
+.hero-text {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 84px 20px 0;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 11px; font-weight: 600; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+.hero-eyebrow-dot {
+  width: 5px; height: 5px; border-radius: 50%; background: var(--lime);
+  animation: blink 2.5s ease-in-out infinite;
+}
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0.3; } }
+.hero-title {
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 800; letter-spacing: -0.04em; line-height: 1.05;
+  color: var(--white); margin-bottom: 10px;
+}
+.hero-sub {
+  font-size: 14px; color: var(--w40);
+  max-width: 320px; margin: 0 auto 0;
+  line-height: 1.6;
+}
+
+/* Hero action buttons */
+.hero-actions {
+  display: flex; align-items: center; justify-content: center;
+  gap: 12px; flex-wrap: wrap;
+  margin-top: 24px;
+  margin-bottom: 36px;
+  padding: 0 20px;
+}
+
+/* =====================================================
+   SPLASH SCREEN — Revolut app open animation
+===================================================== */
+.splash {
+  position: absolute; inset: 0; z-index: 100;
+  background: var(--black);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  pointer-events: none;
+}
+.splash.hiding {
+  animation: splashExit 0.7s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.splash.done { display: none; }
+@keyframes splashExit {
+  0%   { opacity: 1; transform: scale(1); filter: blur(0px); }
+  60%  { opacity: 0.6; transform: scale(1.03); filter: blur(1px); }
+  100% { opacity: 0; transform: scale(1.06); filter: blur(4px); }
+}
+
+.splash-logo {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  animation: splashLogoIn 0.55s cubic-bezier(0.34,1.56,0.64,1) 0.15s both;
+}
+@keyframes splashLogoIn {
+  from { opacity: 0; transform: scale(0.65); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.splash-r {
+  width: 72px; height: 72px; background: var(--white);
+  border-radius: 20px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 0 40px rgba(255,255,255,0.12);
+}
+.splash-r svg { width: 42px; height: 42px; }
+.splash-wordmark {
+  font-size: 24px; font-weight: 800; color: var(--white);
+  letter-spacing: -0.03em;
+}
+.splash-sub {
+  font-size: 11px; color: var(--w40); font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-top: -8px;
+}
+.splash-loader {
+  position: absolute; bottom: 52px;
+  width: 36px; height: 2px; background: var(--w08);
+  border-radius: 2px; overflow: hidden;
+}
+.splash-loader-bar {
+  height: 100%; width: 0%; background: rgba(255,255,255,0.5);
+  border-radius: 2px;
+  animation: loaderFill 1.9s ease-in-out 0.3s forwards;
+}
+@keyframes loaderFill { from { width: 0%; } to { width: 100%; } }
+
+/* =====================================================
+   PAGE LAYOUT
+===================================================== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* =====================================================
+   PHONE MOCKUP WRAPPER
+===================================================== */
+.phone-stage {
+  position: relative; z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+}
+
+/* Hint line below phone */
+.phone-hint {
+  position: relative; z-index: 10;
+  text-align: center;
+  font-size: 13px; color: var(--w60);
+  font-weight: 500; letter-spacing: 0.01em;
+  padding: 16px 20px 0;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%;
+  clear: both;
+}
+.phone-hint-icon {
+  font-size: 15px;
+  animation: tapBounce 2s ease-in-out infinite;
+}
+@keyframes tapBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}
+
+/* =====================================================
+   PHONE SHELL
+===================================================== */
+.phone-wrap {
+  flex-shrink: 0;
+  position: relative;
+}
+
+.phone {
+  width: 375px;
+  height: 812px;
+  background: var(--black-1);
+  border-radius: 52px;
+  position: relative;
+  overflow: hidden;
+
+  /* Phone glass / metal border */
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.18),
+    0 0 0 3px var(--black-3),
+    0 0 0 4px rgba(255,255,255,0.10),
+    0 40px 120px rgba(0,0,0,0.9),
+    0 80px 200px rgba(0,0,0,0.6),
+    inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+
+/* Side buttons */
+.phone::before {
+  content: '';
+  position: absolute;
+  right: -4px; top: 140px;
+  width: 3px; height: 80px;
+  background: var(--black-4);
+  border-radius: 0 2px 2px 0;
+  box-shadow: 0 100px 0 var(--black-4);
+}
+.phone::after {
+  content: '';
+  position: absolute;
+  left: -4px; top: 160px;
+  width: 3px; height: 50px;
+  background: var(--black-4);
+  border-radius: 2px 0 0 2px;
+  box-shadow: 0 70px 0 var(--black-4), 0 140px 0 var(--black-4);
+}
+
+/* Dynamic island */
+.dynamic-island {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 34px;
+  background: var(--black);
+  border-radius: 20px;
+  z-index: 50;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.di-camera {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--black-3);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.di-sensor {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--black-3);
+}
+
+/* =====================================================
+   APP SCREEN — the actual content
+===================================================== */
+.app-screen {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--black);
+  overflow: hidden;
+}
+
+/* STATUS BAR */
+.status-bar {
+  height: 54px; padding: 18px 28px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0; position: relative; z-index: 20;
+}
+.status-time {
+  font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: -0.02em;
+}
+.status-icons { display: flex; align-items: center; gap: 6px; }
+.status-icon { color: var(--white); font-size: 12px; }
+.status-battery {
+  width: 24px; height: 12px;
+  border: 1.5px solid var(--white);
+  border-radius: 3px; position: relative;
+  display: flex; align-items: center; padding: 1.5px;
+}
+.status-battery::after {
+  content: ''; position: absolute; right: -4px; top: 50%; transform: translateY(-50%);
+  width: 2px; height: 5px; background: var(--white); border-radius: 0 1px 1px 0;
+}
+.battery-fill { width: 75%; height: 100%; background: var(--white); border-radius: 1px; }
+
+/* SCREENS CONTAINER */
+.screens {
+  flex: 1; overflow: hidden; position: relative;
+}
+.screen {
+  position: absolute; inset: 0;
+  overflow-y: auto; overflow-x: hidden;
+  display: none;
+  padding-bottom: 80px; /* nav height */
+  scroll-behavior: smooth;
+}
+.screen::-webkit-scrollbar { display: none; }
+.screen.active { display: block; }
+#screen-home { animation: homeFadeIn 0.5s ease 2.8s both; }
+@keyframes homeFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Screen slide transitions */
+.screen { animation: none; }
+.screen.slide-in  { animation: slideIn 0.28s cubic-bezier(0.32,0,0.67,0) forwards; }
+.screen.slide-out { animation: slideOut 0.28s cubic-bezier(0.32,0,0.67,0) forwards; }
+@keyframes slideIn  { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slideOut { from { transform: translateX(0); } to { transform: translateX(-30%); opacity: 0.5; } }
+
+/* ===================================================
+   HOME SCREEN
+=================================================== */
+.home-header {
+  padding: 10px 20px 0;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.home-greeting { font-size: 13px; color: var(--w60); font-weight: 500; }
+.home-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #2a2a5a, #1a1a3a);
+  border: 1.5px solid var(--w20);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: var(--white);
+}
+
+/* Balance card */
+.balance-card {
+  margin: 16px 16px 0;
+  background: var(--black-2);
+  border-radius: 20px;
+  padding: 22px 22px 18px;
+  border: 1px solid var(--w08);
+  position: relative; overflow: hidden;
+}
+.balance-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.04) 0%, transparent 60%);
+  border-radius: 20px;
+}
+.balance-label {
+  font-size: 12px; font-weight: 500; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
+}
+.balance-name {
+  font-size: 26px; font-weight: 800; color: var(--white);
+  letter-spacing: -0.03em; line-height: 1; margin-bottom: 4px;
+}
+.balance-role {
+  font-size: 13px; color: var(--w60); font-weight: 400; margin-bottom: 18px;
+}
+.balance-status-row { display: flex; align-items: center; justify-content: space-between; }
+.balance-status {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--lime-dim); border: 1px solid rgba(212,243,68,0.2);
+  border-radius: 100px; padding: 5px 12px;
+}
+.balance-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+.balance-status-text { font-size: 12px; font-weight: 600; color: var(--lime); }
+.balance-meta { font-size: 11px; color: var(--w40); }
+
+/* Quick actions */
+.quick-actions {
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 10px; padding: 16px 16px 0;
+}
+.qa-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  cursor: pointer; background: none; border: none; padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.qa-btn:active .qa-icon { background: var(--black-4); transform: scale(0.95); }
+.qa-icon {
+  width: 52px; height: 52px; border-radius: 16px;
+  background: var(--black-2);
+  border: 1px solid var(--w08);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, transform 0.15s;
+}
+.qa-icon svg { width: 22px; height: 22px; }
+.qa-label { font-size: 11px; font-weight: 500; color: var(--w60); white-space: nowrap; }
+
+/* Section header */
+.section-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 18px 10px;
+}
+.section-hdr-title { font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.01em; }
+.section-hdr-link { font-size: 13px; font-weight: 500; color: var(--lime); cursor: pointer; }
+
+/* POW Cards as horizontal scroll — like Revolut's product cards */
+.pow-scroll {
+  display: flex; gap: 10px;
+  padding: 0 16px 4px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.pow-scroll::-webkit-scrollbar { display: none; }
+
+.pow-card {
+  flex-shrink: 0; width: 200px;
+  background: var(--black-2);
+  border: 1px solid var(--w08);
+  border-radius: 16px;
+  padding: 16px;
+  scroll-snap-align: start;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+  color: inherit;
+}
+.pow-card:active { border-color: var(--w20); }
+.pow-card-tag {
+  font-size: 10px; font-weight: 700; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px;
+}
+.pow-card-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 6px; line-height: 1.3; }
+.pow-card-desc { font-size: 12px; color: var(--w60); line-height: 1.5; margin-bottom: 12px; }
+.pow-card-arrow {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--w08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--w60);
+}
+
+/* Testimonial card */
+.testimonial-card {
+  margin: 12px 16px 0;
+  background: var(--black-2);
+  border: 1px solid var(--w08);
+  border-radius: 16px;
+  padding: 16px;
+  position: relative;
+}
+.testimonial-card::before {
+  content: '"';
+  position: absolute; top: 10px; right: 14px;
+  font-size: 48px; font-weight: 900; color: var(--w04);
+  line-height: 1; font-family: Georgia, serif;
+}
+.testimonial-quote {
+  font-size: 13px; color: var(--w80); line-height: 1.65;
+  margin-bottom: 14px; font-style: italic;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 10px;
+}
+.testimonial-author-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--black-4); border: 1px solid var(--w12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: var(--w60);
+  flex-shrink: 0;
+}
+.testimonial-author-name {
+  font-size: 12px; font-weight: 700; color: var(--white);
+}
+.testimonial-author-title {
+  font-size: 11px; color: var(--w40);
+}
+.feed { padding: 0 16px; }
+.feed-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--w04);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.feed-item:last-child { border-bottom: none; }
+.feed-item:active { opacity: 0.7; }
+.feed-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  background: var(--black-2);
+  border: 1px solid var(--w08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.feed-info { flex: 1; min-width: 0; }
+.feed-name { font-size: 14px; font-weight: 600; color: var(--white); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.feed-sub { font-size: 12px; color: var(--w40); }
+.feed-right { text-align: right; flex-shrink: 0; }
+.feed-val { font-size: 14px; font-weight: 600; color: var(--white); }
+.feed-val.pos { color: var(--green); }
+.feed-status { font-size: 11px; color: var(--w40); margin-top: 2px; }
+
+/* ===================================================
+   DIAGNOSIS SCREEN
+=================================================== */
+.app-screen-header {
+  padding: 8px 20px 12px;
+  display: flex; align-items: center; gap: 14px;
+  border-bottom: 1px solid var(--w04);
+  flex-shrink: 0;
+}
+.back-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--w08); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--white);
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.screen-title { font-size: 17px; font-weight: 700; color: var(--white); letter-spacing: -0.01em; }
+
+.app-content { padding: 16px; }
+
+.stat-card {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 16px; padding: 18px; margin-bottom: 10px;
+  position: relative; overflow: hidden;
+}
+.stat-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.stat-card.red::before { background: linear-gradient(90deg, var(--red), transparent); }
+.stat-card.amber::before { background: linear-gradient(90deg, #f59e0b, transparent); }
+.stat-card.blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+
+.stat-num { font-size: 38px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; margin-bottom: 4px; }
+.stat-card.red .stat-num   { color: var(--red); }
+.stat-card.amber .stat-num { color: #f59e0b; }
+.stat-card.blue .stat-num  { color: var(--blue); }
+.stat-unit { font-size: 11px; font-weight: 600; color: var(--w40); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.stat-title { font-size: 14px; font-weight: 700; color: var(--white); line-height: 1.35; margin-bottom: 6px; }
+.stat-body { font-size: 13px; color: var(--w60); line-height: 1.6; }
+.stat-pill {
+  display: inline-block; margin-top: 10px;
+  font-size: 11px; font-weight: 600; color: var(--w60);
+  background: var(--w04); border: 1px solid var(--w08);
+  padding: 5px 10px; border-radius: 6px; line-height: 1.4;
+}
+
+.callout-block {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 16px; padding: 18px; margin-bottom: 10px;
+}
+.callout-tag { font-size: 10px; font-weight: 700; color: var(--w40); text-transform: uppercase; letter-spacing: 0.10em; margin-bottom: 10px; }
+.callout-title { font-size: 16px; font-weight: 800; color: var(--white); line-height: 1.3; letter-spacing: -0.02em; margin-bottom: 10px; }
+.callout-body { font-size: 13px; color: var(--w60); line-height: 1.65; }
+.callout-body strong { color: var(--white); font-weight: 600; }
+
+/* ===================================================
+   POSITIONING SCREEN
+=================================================== */
+.persona-tabs {
+  display: flex; gap: 8px; padding: 12px 16px;
+  overflow-x: auto; flex-shrink: 0;
+}
+.persona-tabs::-webkit-scrollbar { display: none; }
+.persona-tab {
+  flex-shrink: 0; padding: 7px 14px;
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 100px; cursor: pointer;
+  font-size: 13px; font-weight: 500; color: var(--w60);
+  transition: all 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.persona-tab.active { background: var(--white); color: var(--black); font-weight: 700; border-color: var(--white); }
+
+.compare-block {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 16px; overflow: hidden; margin-bottom: 10px;
+}
+.compare-row {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--w04);
+}
+.compare-row:last-child { border-bottom: none; }
+.compare-row-label { font-size: 10px; font-weight: 700; color: var(--w40); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+.compare-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.compare-col { }
+.compare-col-hdr {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.compare-col-hdr.before { color: var(--red); }
+.compare-col-hdr.after  { color: var(--green); }
+.compare-col-text { font-size: 12px; color: var(--w60); line-height: 1.55; }
+.compare-col.after .compare-col-text { color: var(--white); font-weight: 500; }
+
+/* ===================================================
+   GTM SCREEN
+=================================================== */
+.month-card {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 16px; padding: 18px; margin-bottom: 10px;
+}
+.month-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.month-badge {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+.month-card:nth-child(1) .month-badge { background: rgba(75,123,255,0.15); color: var(--blue); }
+.month-card:nth-child(2) .month-badge { background: var(--lime-dim); color: var(--lime); }
+.month-card:nth-child(3) .month-badge { background: rgba(45,182,125,0.15); color: var(--green); }
+.month-title-wrap { }
+.month-phase { font-size: 10px; font-weight: 700; color: var(--w40); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.month-name { font-size: 16px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; }
+.month-tasks { display: flex; flex-direction: column; gap: 10px; }
+.month-task { display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: var(--w60); line-height: 1.5; }
+.task-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  flex-shrink: 0; margin-top: 6px;
+}
+.month-card:nth-child(1) .task-dot { background: var(--blue); }
+.month-card:nth-child(2) .task-dot { background: var(--lime); }
+.month-card:nth-child(3) .task-dot { background: var(--green); }
+
+.outcome-strip {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 16px; padding: 16px; margin-bottom: 10px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.outcome-item-label { font-size: 10px; font-weight: 600; color: var(--w40); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.outcome-item-val { font-size: 26px; font-weight: 900; color: var(--white); letter-spacing: -0.03em; }
+.outcome-item-note { font-size: 11px; color: var(--w40); margin-top: 2px; }
+
+/* ===================================================
+   CONTENT SCREEN
+=================================================== */
+.cal-item-card {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 16px; overflow: hidden; margin-bottom: 10px;
+}
+.cal-item-header {
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid var(--w04);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.cal-item-week { font-size: 14px; font-weight: 800; color: var(--white); }
+.cal-item-dates { font-size: 11px; color: var(--w40); }
+.cal-row-item { padding: 12px 14px; border-bottom: 1px solid var(--w04); }
+.cal-row-item:last-child { border-bottom: none; }
+.cal-badge {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 8px; border-radius: 5px; margin-bottom: 5px;
+}
+.cal-badge.seo     { background: rgba(75,123,255,0.15); color: #8aadff; }
+.cal-badge.social  { background: var(--lime-dim); color: #c4e042; }
+.cal-badge.content { background: rgba(45,182,125,0.15); color: #52d07a; }
+.cal-badge.thought { background: rgba(245,158,11,0.12); color: #f0b040; }
+.cal-row-text { font-size: 13px; color: var(--w60); line-height: 1.5; }
+
+/* ===================================================
+   PROFILE SCREEN
+=================================================== */
+.profile-header {
+  padding: 16px 20px 20px;
+  display: flex; flex-direction: column; align-items: center;
+  border-bottom: 1px solid var(--w04);
+}
+.profile-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg, #1a1a4a, #0d0d2e);
+  border: 2px solid var(--w20);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; font-weight: 800; color: var(--white);
+  margin-bottom: 12px;
+}
+.profile-name { font-size: 20px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; margin-bottom: 4px; }
+.profile-title { font-size: 14px; color: var(--w60); margin-bottom: 12px; }
+.profile-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--lime-dim); border: 1px solid rgba(212,243,68,0.2);
+  border-radius: 100px; padding: 6px 14px;
+}
+.profile-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); }
+.profile-badge-text { font-size: 12px; font-weight: 700; color: var(--lime); }
+
+.profile-section { padding: 0 16px; }
+.profile-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0; border-bottom: 1px solid var(--w04);
+}
+.profile-item:last-child { border-bottom: none; }
+.profile-item-left { display: flex; align-items: center; gap: 12px; }
+.profile-item-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: var(--black-2); border: 1px solid var(--w08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; flex-shrink: 0;
+}
+.profile-item-label { font-size: 14px; font-weight: 600; color: var(--white); }
+.profile-item-sub { font-size: 12px; color: var(--w40); margin-top: 1px; }
+.profile-item-right { color: var(--w40); font-size: 14px; }
+
+.profile-stat-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; padding: 16px;
+}
+.profile-stat {
+  background: var(--black-2); border: 1px solid var(--w08);
+  border-radius: 14px; padding: 14px;
+}
+.profile-stat-val { font-size: 28px; font-weight: 900; color: var(--white); letter-spacing: -0.03em; }
+.profile-stat-label { font-size: 11px; color: var(--w40); line-height: 1.4; margin-top: 3px; }
+
+.profile-closing {
+  padding: 16px 16px 4px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.profile-closing p {
+  font-size: 13px; color: var(--w60); line-height: 1.7;
+}
+.profile-cta-block { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.profile-cta {
+  display: block; text-align: center; text-decoration: none;
+  padding: 14px; border-radius: 14px;
+  font-size: 14px; font-weight: 700;
+  transition: opacity 0.15s;
+}
+.profile-cta:active { opacity: 0.8; }
+.profile-cta.primary { background: var(--white); color: var(--black); }
+.profile-cta.ghost { border: 1px solid var(--w20); color: var(--white); }
+
+/* ===================================================
+   BOTTOM NAV
+=================================================== */
+.bottom-nav {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: rgba(10,10,10,0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--w08);
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 0 0 14px 0;
+  z-index: 20;
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px;
+  cursor: pointer; background: none; border: none;
+  padding: 0; width: 60px;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s;
+}
+.nav-item:active { opacity: 0.6; }
+.nav-icon {
+  width: 24px; height: 24px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.nav-icon svg { width: 24px; height: 24px; }
+.nav-item.active .nav-icon svg path,
+.nav-item.active .nav-icon svg rect,
+.nav-item.active .nav-icon svg circle { stroke: var(--lime); }
+.nav-label { font-size: 10px; font-weight: 600; color: var(--w40); letter-spacing: 0.02em; line-height: 1; }
+.nav-item.active .nav-label { color: var(--lime); }
+
+/* Home indicator */
+.home-indicator {
+  position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+  width: 120px; height: 4px; background: var(--white); border-radius: 2px;
+  opacity: 0.3;
+}
+
+/* =====================================================
+   BELOW PHONE — footer of main page
+===================================================== */
+.page-footer {
+  position: relative; z-index: 10;
+  text-align: center;
+  padding: 0 20px 60px;
+  margin-top: 32px;
+  width: 100%;
+}
+.page-footer-name { font-size: 18px; font-weight: 700; color: var(--white); letter-spacing: -0.02em; margin-bottom: 4px; }
+.page-footer-sub { font-size: 13px; color: var(--w40); margin-bottom: 20px; }
+.page-footer-links { display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.page-footer-link {
+  font-size: 13px; font-weight: 500; color: var(--w60);
+  text-decoration: none; padding: 8px 16px;
+  border: 1px solid var(--w12); border-radius: 100px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.page-footer-link:hover { color: var(--white); border-color: var(--w40); }
+.page-footer-link.p { background: var(--white); color: var(--black); border-color: var(--white); font-weight: 700; }
+
+/* Hero buttons */
+.btn-brief {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 700; color: var(--black);
+  background: var(--white); border: none; cursor: pointer;
+  padding: 13px 24px; border-radius: 100px;
+  transition: background 0.15s, transform 0.15s;
+  font-family: 'Inter', sans-serif;
+  white-space: nowrap;
+}
+.btn-brief:hover { background: rgba(255,255,255,0.88); transform: translateY(-2px); }
+.btn-brief-ghost {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 500; color: var(--w60);
+  text-decoration: none;
+  padding: 13px 24px; border-radius: 100px;
+  border: 1px solid var(--w20);
+  transition: color 0.15s, border-color 0.15s, transform 0.15s;
+  white-space: nowrap;
+}
+.btn-brief-ghost:hover { color: var(--white); border-color: var(--w40); transform: translateY(-2px); }
+
+/* =====================================================
+   FULL BRIEF OVERLAY — fully responsive
+===================================================== */
+.brief-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex; align-items: stretch; justify-content: flex-end;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.brief-overlay.open { opacity: 1; pointer-events: all; }
+
+.brief-panel {
+  width: 100%;
+  max-width: min(780px, 100vw);
+  height: 100dvh;
+  background: var(--black-2);
+  border-left: 1px solid var(--w12);
+  display: flex; flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  overflow: hidden;
+}
+.brief-overlay.open .brief-panel { transform: translateX(0); }
+
+/* Brief topbar */
+.brief-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--w08);
+  flex-shrink: 0;
+  background: var(--black-3);
+  gap: 16px;
+}
+.brief-topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brief-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: var(--white);
+  background: var(--w08); border: 1px solid var(--w12);
+  border-radius: 100px; padding: 7px 14px;
+  cursor: pointer; transition: background 0.15s;
+  flex-shrink: 0; white-space: nowrap;
+  font-family: 'Inter', sans-serif;
+}
+.brief-back:hover { background: var(--w12); }
+.brief-topbar-info { min-width: 0; }
+.brief-topbar-title {
+  font-size: 15px; font-weight: 700; color: var(--white); letter-spacing: -0.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.brief-topbar-sub { font-size: 11px; color: var(--w40); margin-top: 1px; }
+.brief-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--w08); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s; flex-shrink: 0;
+}
+.brief-close:hover { background: var(--w16); }
+
+/* Brief body */
+.brief-body {
+  flex: 1; overflow-y: auto; padding: 40px 28px 60px;
+  scroll-behavior: smooth;
+}
+.brief-body::-webkit-scrollbar { width: 4px; }
+.brief-body::-webkit-scrollbar-track { background: transparent; }
+.brief-body::-webkit-scrollbar-thumb { background: var(--w12); border-radius: 2px; }
+
+/* Sections */
+.brief-section { margin-bottom: 60px; }
+.brief-section-label {
+  font-size: 11px; font-weight: 700; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 12px;
+}
+.brief-section-title {
+  font-size: clamp(22px, 3vw, 32px); font-weight: 800;
+  color: var(--white); letter-spacing: -0.025em; line-height: 1.15;
+  margin-bottom: 12px;
+}
+.brief-section-sub {
+  font-size: 15px; color: var(--w60); line-height: 1.7; margin-bottom: 28px;
+}
+
+/* Diagnosis cards */
+.brief-cards { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.brief-card {
+  background: var(--black-3); border: 1px solid var(--w08);
+  border-radius: 14px; padding: 20px;
+  position: relative; overflow: hidden;
+}
+.brief-card::before {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+}
+.brief-card.red::before { background: linear-gradient(90deg, var(--red), transparent); }
+.brief-card.amber::before { background: linear-gradient(90deg, #f59e0b, transparent); }
+.brief-card.blue::before { background: linear-gradient(90deg, var(--blue), transparent); }
+.brief-card-num {
+  font-size: 40px; font-weight: 900; letter-spacing: -0.04em; line-height: 1;
+}
+.brief-card-num.red { color: var(--red); }
+.brief-card-num.amber { color: #f59e0b; }
+.brief-card-num.blue { color: var(--blue); }
+.brief-card-unit { font-size: 10px; font-weight: 700; color: var(--w40); text-transform: uppercase; letter-spacing: 0.08em; margin: 4px 0 10px; }
+.brief-card-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 8px; line-height: 1.4; }
+.brief-card-body { font-size: 13px; color: var(--w60); line-height: 1.65; margin-bottom: 10px; }
+.brief-card-pill {
+  display: inline-block; font-size: 12px; font-weight: 500;
+  color: var(--w60); background: var(--w04); border: 1px solid var(--w08);
+  border-left: 3px solid var(--w20);
+  padding: 6px 10px; border-radius: 6px; line-height: 1.4;
+}
+
+/* Callout */
+.brief-callout {
+  background: var(--black-3); border: 1px solid var(--w08);
+  border-radius: 14px; padding: 24px;
+}
+.brief-callout-tag { font-size: 10px; font-weight: 700; color: var(--w40); text-transform: uppercase; letter-spacing: 0.10em; margin-bottom: 10px; }
+.brief-callout-title { font-size: 18px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 10px; }
+.brief-callout-body { font-size: 14px; color: var(--w60); line-height: 1.7; }
+.brief-callout-body strong { color: var(--white); font-weight: 600; }
+
+/* Positioning compare */
+.brief-persona { margin-bottom: 20px; }
+.brief-persona-label {
+  font-size: 12px; font-weight: 700; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 10px;
+}
+.brief-compare {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+  background: var(--black-3); border: 1px solid var(--w08);
+  border-radius: 14px; overflow: hidden;
+}
+.brief-compare-col { padding: 18px; }
+.brief-compare-col.after { border-left: 1px solid var(--w08); }
+.brief-compare-hdr {
+  font-size: 10px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.08em; margin-bottom: 12px;
+}
+.brief-compare-hdr.before { color: var(--red); }
+.brief-compare-hdr.after { color: var(--green); }
+.brief-compare-tag {
+  font-size: 10px; font-weight: 700; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;
+}
+.brief-compare-text { font-size: 13px; color: var(--w60); line-height: 1.6; }
+.brief-compare-col.after .brief-compare-text { color: var(--white); font-weight: 500; }
+
+/* GTM months */
+.brief-months { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+.brief-month {
+  background: var(--black-3); border: 1px solid var(--w08);
+  border-radius: 14px; padding: 20px;
+}
+.brief-month-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.brief-month-dot {
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; flex-shrink: 0;
+}
+.brief-month-dot.blue  { background: rgba(75,123,255,0.15); color: var(--blue); }
+.brief-month-dot.lime  { background: var(--lime-dim); color: var(--lime); }
+.brief-month-dot.green { background: rgba(45,182,125,0.15); color: var(--green); }
+.brief-month-phase { font-size: 10px; font-weight: 700; color: var(--w40); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+.brief-month-name { font-size: 16px; font-weight: 800; color: var(--white); letter-spacing: -0.02em; }
+.brief-tasks { padding-left: 16px; display: flex; flex-direction: column; gap: 8px; }
+.brief-tasks li { font-size: 13px; color: var(--w60); line-height: 1.55; }
+
+.brief-outcomes {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 12px;
+}
+.brief-outcome-item {
+  background: var(--black-3); border: 1px solid var(--w08);
+  border-radius: 12px; padding: 16px;
+}
+.brief-outcome-val { font-size: 28px; font-weight: 900; color: var(--white); letter-spacing: -0.03em; margin-bottom: 4px; }
+.brief-outcome-label { font-size: 11px; color: var(--w40); line-height: 1.4; }
+
+/* Content calendar */
+.brief-cal {
+  border: 1px solid var(--w08); border-radius: 14px; overflow: hidden;
+  overflow-x: auto;
+}
+.brief-cal-row {
+  display: grid; grid-template-columns: 70px repeat(4,1fr);
+  border-bottom: 1px solid var(--w08);
+}
+.brief-cal-row:last-child { border-bottom: none; }
+.brief-cal-row.header { background: var(--black-3); }
+.brief-cal-cell {
+  padding: 13px 14px; font-size: 12px; color: var(--w60); line-height: 1.5;
+  border-right: 1px solid var(--w08); vertical-align: top;
+}
+.brief-cal-cell:last-child { border-right: none; }
+.brief-cal-row.header .brief-cal-cell {
+  font-size: 10px; font-weight: 700; color: var(--w40);
+  text-transform: uppercase; letter-spacing: 0.07em;
+}
+.brief-cal-cell.wk { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--black-3); }
+.brief-wk-num { font-size: 18px; font-weight: 900; color: var(--white); }
+.brief-wk-sub { font-size: 9px; font-weight: 600; color: var(--w40); text-transform: uppercase; letter-spacing: 0.06em; }
+.brief-badge {
+  display: block; font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 3px 7px; border-radius: 4px; margin-bottom: 5px; width: fit-content;
+}
+.brief-badge.seo     { background: rgba(75,123,255,0.15); color: #8aadff; }
+.brief-badge.social  { background: var(--lime-dim); color: #c4e042; }
+.brief-badge.content { background: rgba(45,182,125,0.15); color: #52d07a; }
+.brief-badge.thought { background: rgba(245,158,11,0.12); color: #f0b040; }
+
+/* Closer */
+.brief-closer-body {
+  font-size: 15px; color: var(--w60); line-height: 1.75; margin-bottom: 14px;
+}
+.brief-closer-actions {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px;
+}
+.brief-cta-primary {
+  display: inline-flex; align-items: center;
+  font-size: 14px; font-weight: 700; color: var(--black);
+  background: var(--white); text-decoration: none;
+  padding: 12px 22px; border-radius: 100px;
+  transition: background 0.15s;
+}
+.brief-cta-primary:hover { background: rgba(255,255,255,0.88); }
+.brief-cta-ghost {
+  display: inline-flex; align-items: center;
+  font-size: 14px; font-weight: 500; color: var(--w60);
+  text-decoration: none; padding: 12px 22px; border-radius: 100px;
+  border: 1px solid var(--w20);
+  transition: color 0.15s, border-color 0.15s;
+}
+.brief-cta-ghost:hover { color: var(--white); border-color: var(--w40); }
+
+/* Brief responsive */
+@media(max-width: 600px) {
+  .brief-panel { max-width: 100vw; border-left: none; }
+  .brief-body { padding: 24px 16px 60px; }
+  .brief-compare { grid-template-columns: 1fr; }
+  .brief-compare-col.after { border-left: none; border-top: 1px solid var(--w08); }
+  .brief-outcomes { grid-template-columns: 1fr 1fr; }
+  .brief-section-title { font-size: 22px; }
+  .brief-topbar-info { display: none; }
+}
+
+@media(min-width: 1400px) {
+  .brief-panel { max-width: 900px; }
+  .brief-body { padding: 48px 40px 80px; }
+  .brief-section-title { font-size: 36px; }
+  .brief-card-body { font-size: 14px; }
+}
+.phone-hint {
+  z-index: 10;
+  text-align: center;
+  font-size: 13px; color: var(--w60);
+  font-weight: 500;
+  padding: 28px 20px 0;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  width: 100%;
+}
+.phone-hint-icon {
+  font-size: 15px;
+  animation: tapBounce 2s ease-in-out infinite;
+}
+@keyframes tapBounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(4px); }
+}
+
+/* Page footer */
+.page-footer {
+  z-index: 10;
+  text-align: center;
+  padding: 28px 20px 60px;
+  width: 100%;
+}
+.page-footer-sep {
+  width: 40px; height: 1px;
+  background: var(--w08);
+  margin: 0 auto 28px;
+}
+.page-footer-name {
+  font-size: 18px; font-weight: 700; color: var(--white);
+  letter-spacing: -0.02em; margin-bottom: 6px;
+}
+.page-footer-excalibur {
+  color: var(--w40); font-weight: 400; font-size: 14px;
+}
+.page-footer-sub {
+  font-size: 13px; color: var(--w40); margin-bottom: 20px;
+}
+.page-footer-links {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; flex-wrap: wrap;
+}
+.page-footer-link {
+  font-size: 13px; font-weight: 500; color: var(--w60);
+  text-decoration: none; padding: 8px 16px;
+  border: 1px solid var(--w12); border-radius: 100px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.page-footer-link:hover { color: var(--white); border-color: var(--w40); }
+.page-footer-link.p {
+  background: var(--white); color: var(--black);
+  border-color: var(--white); font-weight: 700;
+}
+.page-footer-link.p:hover { background: rgba(255,255,255,0.88); }
+  .side-notes { display: none; }
+  .phone-stage { padding: 0 0 0; }
+  .topbar-logo-sep, .topbar-logo-for { display: none; }
+}
+
+/* Phone scaler — full width so column stacking works */
+.phone-scaler {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+}
+
+@media(max-width: 414px) {
+  .phone-scaler {
+    transform-origin: top center;
+    transform: scale(0.88);
+    margin-bottom: -70px;
+  }
+}
+
+@media(max-width: 375px) {
+  .phone-scaler {
+    transform-origin: top center;
+    transform: scale(0.80);
+    margin-bottom: -100px;
+  }
+}
+
+@media(max-width: 340px) {
+  .phone-scaler {
+    transform-origin: top center;
+    transform: scale(0.72);
+    margin-bottom: -140px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- AMBIENT GLOW -->
+<div class="bg-glow"></div>
+
+<!-- TOP BAR -->
+<nav class="topbar" id="topbar">
+  <a class="topbar-logo" href="#">
+    <div class="topbar-logo-r">
+      <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" height="16" width="16">
+        <path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043 0.016 0.84 -0.2994 1.633 -0.8878 2.2324 -0.5886 0.5998 -1.375 0.9303 -2.2144 0.9303H9.2322a0.2756 0.2756 0 0 0 -0.2755 0.2752v3.431c0 0.0585 0.018 0.1142 0.052 0.1612L16.2646 24h5.3114l-7.2727 -10.094c3.6625 -0.1838 6.61 -3.2612 6.61 -6.9494zM6.8943 5.9229H2.424V24h4.4704z" fill="white"/>
+      </svg>
+    </div>
+    <span class="topbar-logo-name">Bhanu Kumar</span>
+    <span class="topbar-logo-tag">Excalibur</span>
+    <span class="topbar-logo-sep"></span>
+    <span class="topbar-logo-for">For Revolut Business</span>
+  </a>
+  <div class="topbar-right">
+    <a class="topbar-resume" href="https://drive.google.com/file/d/1sv2uWnJXyONE0Ifrm53Ys5xKCibXXtLN/view" target="_blank" rel="noopener">Resume</a>
+    <a class="topbar-cta" href="mailto:bhanukumar0902@gmail.com">Let's talk</a>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- HERO TEXT -->
+  <div class="hero-text">
+    <div class="hero-eyebrow">
+      <span class="hero-eyebrow-dot"></span>
+      Bhanu Kumar (Excalibur) · PMM candidate for Revolut Business
+    </div>
+    <h1 class="hero-title">This is business marketing.</h1>
+    <p class="hero-sub">I built this to show you exactly what I'd do as your PMM.</p>
+    <div class="hero-actions">
+      <button class="btn-brief" onclick="openBrief()">
+        Read the full brief
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2.5 7h9M8.5 4l3 3-3 3" stroke="black" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn-brief-ghost" href="https://drive.google.com/file/d/1sv2uWnJXyONE0Ifrm53Ys5xKCibXXtLN/view" target="_blank" rel="noopener">View Resume</a>
+    </div>
+  </div>
+
+  <!-- PHONE STAGE -->
+  <div class="phone-stage">
+
+    <!-- THE PHONE -->
+    <div class="phone-scaler">
+    <div class="phone-wrap">
+      <div class="phone">
+
+        <!-- Dynamic Island -->
+        <div class="dynamic-island">
+          <div class="di-sensor"></div>
+          <div class="di-camera"></div>
+        </div>
+
+        <!-- App Screen -->
+        <div class="app-screen">
+
+          <!-- SPLASH SCREEN -->
+          <div class="splash" id="splash">
+            <div class="splash-logo">
+              <div class="splash-r">
+                <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" height="36" width="36">
+                  <path d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043 0.016 0.84 -0.2994 1.633 -0.8878 2.2324 -0.5886 0.5998 -1.375 0.9303 -2.2144 0.9303H9.2322a0.2756 0.2756 0 0 0 -0.2755 0.2752v3.431c0 0.0585 0.018 0.1142 0.052 0.1612L16.2646 24h5.3114l-7.2727 -10.094c3.6625 -0.1838 6.61 -3.2612 6.61 -6.9494zM6.8943 5.9229H2.424V24h4.4704z" fill="black"/>
+                </svg>
+              </div>
+              <div class="splash-wordmark">Revolut</div>
+              <div class="splash-sub">Business</div>
+            </div>
+            <div class="splash-loader">
+              <div class="splash-loader-bar"></div>
+            </div>
+          </div>
+
+          <!-- STATUS BAR -->
+          <div class="status-bar">
+            <div class="status-time" id="clock">9:41</div>
+            <div class="status-icons">
+              <!-- Signal bars -->
+              <svg width="17" height="12" viewBox="0 0 17 12" fill="white">
+                <rect x="0" y="8" width="3" height="4" rx="0.5" opacity="1"/>
+                <rect x="4.5" y="5" width="3" height="7" rx="0.5" opacity="1"/>
+                <rect x="9" y="2" width="3" height="10" rx="0.5" opacity="1"/>
+                <rect x="13.5" y="0" width="3" height="12" rx="0.5" opacity="0.3"/>
+              </svg>
+              <!-- Wifi -->
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                <path d="M1 4.5C3.8 1.8 7 0.5 8 0.5s4.2 1.3 7 4" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/>
+                <path d="M3.2 6.8C4.8 5.2 6.4 4.3 8 4.3s3.2.9 4.8 2.5" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                <path d="M5.5 9C6.2 8.3 7.1 7.8 8 7.8s1.8.5 2.5 1.2" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                <circle cx="8" cy="11.2" r="1" fill="white"/>
+              </svg>
+              <!-- Battery -->
+              <div class="status-battery"><div class="battery-fill"></div></div>
+            </div>
+          </div>
+
+          <!-- SCREENS -->
+          <div class="screens">
+
+            <!-- HOME SCREEN -->
+            <div class="screen active" id="screen-home">
+              <div class="home-header">
+                <div class="home-greeting" id="greeting">Good morning 👋</div>
+                <div class="home-avatar">BK</div>
+              </div>
+
+              <div class="balance-card">
+                <div class="balance-label">Product Marketing Manager</div>
+                <div class="balance-name">Bhanu Kumar</div>
+                <div class="balance-role">Revolut Business · PMM candidate</div>
+                <div class="balance-status-row">
+                  <div class="balance-status">
+                    <div class="balance-status-dot"></div>
+                    <div class="balance-status-text">Available now</div>
+                  </div>
+                  <div class="balance-meta">6 POWs built</div>
+                </div>
+              </div>
+
+              <div class="testimonial-card">
+                <div class="testimonial-quote">"Bhanu took complex strategic goals and turned them into content that actually moved the needle. He understands positioning, audience, and what it takes to build narrative around a product."</div>
+                <div class="testimonial-author">
+                  <div class="testimonial-author-avatar">GR</div>
+                  <div>
+                    <div class="testimonial-author-name">Glenn Rachlin</div>
+                    <div class="testimonial-author-title">VP GTM · Blockaid (prev. Alchemy)</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-hdr" style="margin-top:8px">
+                <div class="section-hdr-title">Activity</div>
+              </div>
+
+              <div class="feed">
+                <div class="feed-item" onclick="goTo('diagnosis')">
+                  <div class="feed-icon">🔍</div>
+                  <div class="feed-info">
+                    <div class="feed-name">The Narrative Gap</div>
+                    <div class="feed-sub">Why Revolut Business is leaving growth on the table</div>
+                  </div>
+                  <div class="feed-right">
+                    <div class="feed-val" style="color:var(--lime)">→</div>
+                  </div>
+                </div>
+                <div class="feed-item" onclick="goTo('positioning')">
+                  <div class="feed-icon">💬</div>
+                  <div class="feed-info">
+                    <div class="feed-name">Messaging Reframe</div>
+                    <div class="feed-sub">Before/after for 3 B2B buyer types</div>
+                  </div>
+                  <div class="feed-right">
+                    <div class="feed-val" style="color:var(--lime)">→</div>
+                  </div>
+                </div>
+                <div class="feed-item" onclick="goTo('gtm')">
+                  <div class="feed-icon">🗺️</div>
+                  <div class="feed-info">
+                    <div class="feed-name">90-Day GTM Plan</div>
+                    <div class="feed-sub">Foundation, launch, scale</div>
+                  </div>
+                  <div class="feed-right">
+                    <div class="feed-val" style="color:var(--lime)">→</div>
+                  </div>
+                </div>
+                <div class="feed-item" onclick="goTo('content')">
+                  <div class="feed-icon">📅</div>
+                  <div class="feed-info">
+                    <div class="feed-name">Content Engine</div>
+                    <div class="feed-sub">30-day calendar · 16 pieces</div>
+                  </div>
+                  <div class="feed-right">
+                    <div class="feed-val" style="color:var(--lime)">→</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-hdr" style="margin-top:8px">
+                <div class="section-hdr-title">Other work</div>
+                <div class="section-hdr-link" onclick="goTo('profile')">See all</div>
+              </div>
+
+              <div class="pow-scroll">
+                <a class="pow-card" href="https://bhanuexcalibur.github.io/RelayFi_PoW/" target="_blank" rel="noopener">
+                  <div class="pow-card-tag">B2B Fintech · GTM</div>
+                  <div class="pow-card-title">Relay Financial</div>
+                  <div class="pow-card-desc">Full GTM brief and cross-sell playbook for their multi-account product.</div>
+                  <div class="pow-card-arrow">→</div>
+                </a>
+                <a class="pow-card" href="https://bhanuexcalibur.github.io/Boundless-PoW/" target="_blank" rel="noopener">
+                  <div class="pow-card-tag">Compliance SaaS · Positioning</div>
+                  <div class="pow-card-title">Boundless</div>
+                  <div class="pow-card-desc">Three-buyer messaging rewrite for a compliance infrastructure product.</div>
+                  <div class="pow-card-arrow">→</div>
+                </a>
+                <a class="pow-card" href="https://bhanuexcalibur.github.io/Altitude_LandingPage/" target="_blank" rel="noopener">
+                  <div class="pow-card-tag">Fintech · Landing Page</div>
+                  <div class="pow-card-title">Altitude</div>
+                  <div class="pow-card-desc">Repositioned landing page for a stablecoin business account.</div>
+                  <div class="pow-card-arrow">→</div>
+                </a>
+              </div>
+            </div>
+
+            <!-- DIAGNOSIS SCREEN -->
+            <div class="screen" id="screen-diagnosis">
+              <div class="app-screen-header">
+                <button class="back-btn" onclick="goBack()">‹</button>
+                <div class="screen-title">Diagnosis</div>
+              </div>
+              <div class="app-content">
+
+                <div class="stat-card red">
+                  <div class="stat-num">68M</div>
+                  <div class="stat-unit">Personal users</div>
+                  <div class="stat-title">The consumer-to-business bridge is the highest-ROI GTM motion no one is fully running</div>
+                  <div class="stat-body">68 million people trust Revolut with their salary, their travel, their investments. Only 767K of them use it for their business. That's not a product problem. That's a marketing problem.</div>
+                  <div class="stat-pill">The bridge from personal to professional is where the real growth is hiding.</div>
+                </div>
+
+                <div class="stat-card amber">
+                  <div class="stat-num">#3</div>
+                  <div class="stat-unit">Search visibility</div>
+                  <div class="stat-title">Wise and Stripe rank above Revolut Business for core B2B fintech search queries</div>
+                  <div class="stat-body">When a founder Googles "best business account for international payments," Wise shows up first. The product is better. The content footprint isn't.</div>
+                  <div class="stat-pill">A targeted SEO strategy could close this gap in 90 days.</div>
+                </div>
+
+                <div class="stat-card blue">
+                  <div class="stat-num">15%</div>
+                  <div class="stat-unit">Of group revenue</div>
+                  <div class="stat-title">Growing 33% YoY but still only 15% of total Revolut revenue</div>
+                  <div class="stat-body">The B2B side just crossed $1bn in annualised revenue. The ambition is there. The marketing infrastructure to match it isn't fully built yet.</div>
+                  <div class="stat-pill">This is where a PMM with real GTM instinct has disproportionate impact.</div>
+                </div>
+
+                <div class="callout-block">
+                  <div class="callout-tag">The core tension</div>
+                  <div class="callout-title">Revolut Business is winning on product. It's leaving the narrative on the table.</div>
+                  <div class="callout-body">The Audi F1 partnership. The UK banking licence. POS for hospitality. Multi-currency payroll. These are genuinely great product stories. But ask any SMB owner in London which fintech they'd use to run their business and most still say Wise or their legacy bank. <strong>That's the gap the PMM is hired to close.</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- POSITIONING SCREEN -->
+            <div class="screen" id="screen-positioning">
+              <div class="app-screen-header">
+                <button class="back-btn" onclick="goBack()">‹</button>
+                <div class="screen-title">Positioning Reframe</div>
+              </div>
+              <div class="persona-tabs">
+                <div class="persona-tab active" onclick="switchTab(this,'p-founder')">Solo Founder</div>
+                <div class="persona-tab" onclick="switchTab(this,'p-finance')">Finance Lead</div>
+                <div class="persona-tab" onclick="switchTab(this,'p-ops')">Ops Manager</div>
+              </div>
+              <div class="app-content" style="padding-top:4px">
+
+                <div id="p-founder">
+                  <div class="compare-block">
+                    <div class="compare-row">
+                      <div class="compare-row-label">Headline</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">"Open a free business account in minutes."</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">"You already trust us with your money. Now let your business do the same."</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="compare-row">
+                      <div class="compare-row-label">Value Prop</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">Multi-currency accounts. Expense cards. International payments at interbank rates.</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">You built your business to move fast. Your banking should too. Revolut Business is the only account that already knows how you think about money.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="compare-row">
+                      <div class="compare-row-label">CTA</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">"Open an account"</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">"Bring your business in" — mirrors the register of a founder who already has the app</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="p-finance" style="display:none">
+                  <div class="compare-block">
+                    <div class="compare-row">
+                      <div class="compare-row-label">Headline</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">"Manage team spending with Revolut Business."</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">"Your team is in 6 countries. Your finances should be too."</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="compare-row">
+                      <div class="compare-row-label">Value Prop</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">Expense cards, spend controls, real-time visibility. Built for growing teams.</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">Finance leads at scale-ups spend 40% of their time chasing receipts and reconciling FX. Revolut Business handles the infrastructure so your team can focus on strategy.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="compare-row">
+                      <div class="compare-row-label">CTA</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">"Get started for free"</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">"See how teams like yours use it" — social proof first, friction second</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="p-ops" style="display:none">
+                  <div class="compare-block">
+                    <div class="compare-row">
+                      <div class="compare-row-label">Headline</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">"Send money globally at the real exchange rate."</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">"Pay your suppliers in Vietnam, Germany, and Brazil before lunch."</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="compare-row">
+                      <div class="compare-row-label">Value Prop</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">International transfers in 25+ currencies. Low fees. Fast settlement.</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">Ops people don't have time to navigate SWIFT delays and hidden FX markups. Revolut Business is built for the payment volume where every hour of delay costs real money.</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="compare-row">
+                      <div class="compare-row-label">CTA</div>
+                      <div class="compare-cols">
+                        <div class="compare-col before">
+                          <div class="compare-col-hdr before">Before</div>
+                          <div class="compare-col-text">"Open an account"</div>
+                        </div>
+                        <div class="compare-col after">
+                          <div class="compare-col-hdr after">After</div>
+                          <div class="compare-col-text">"Calculate what you're losing to FX fees" — turns the visit into a value moment before signup</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- GTM SCREEN -->
+            <div class="screen" id="screen-gtm">
+              <div class="app-screen-header">
+                <button class="back-btn" onclick="goBack()">‹</button>
+                <div class="screen-title">90-Day GTM Blueprint</div>
+              </div>
+              <div class="app-content">
+                <div class="month-card">
+                  <div class="month-header">
+                    <div class="month-badge">30</div>
+                    <div class="month-title-wrap">
+                      <div class="month-phase">Month 01</div>
+                      <div class="month-name">Foundation</div>
+                    </div>
+                  </div>
+                  <div class="month-tasks">
+                    <div class="month-task"><span class="task-dot"></span>ICP deep-dive: interview 10 current business customers across founder, finance, and ops roles</div>
+                    <div class="month-task"><span class="task-dot"></span>Competitive message audit across Wise, Stripe, Monzo Business, HSBC Kinetic</div>
+                    <div class="month-task"><span class="task-dot"></span>SEO gap analysis: find 20 high-intent queries where Revolut Business isn't ranking</div>
+                    <div class="month-task"><span class="task-dot"></span>Align with Sales and CX on the top 3 objections in the sales cycle</div>
+                    <div class="month-task"><span class="task-dot"></span>Draft positioning platform and test 2 variants with a small paid audience</div>
+                  </div>
+                </div>
+                <div class="month-card">
+                  <div class="month-header">
+                    <div class="month-badge">60</div>
+                    <div class="month-title-wrap">
+                      <div class="month-phase">Month 02</div>
+                      <div class="month-name">Launch</div>
+                    </div>
+                  </div>
+                  <div class="month-tasks">
+                    <div class="month-task"><span class="task-dot"></span>Publish 4 SEO-targeted landing pages: global payroll, multi-currency, FX savings, team expenses</div>
+                    <div class="month-task"><span class="task-dot"></span>Ship first customer case study: operations-led, heavy on numbers, written for the finance lead ICP</div>
+                    <div class="month-task"><span class="task-dot"></span>Launch LinkedIn thought leadership series for Revolut Business leadership team</div>
+                    <div class="month-task"><span class="task-dot"></span>Build Sales enablement deck with updated messaging and objection handling</div>
+                    <div class="month-task"><span class="task-dot"></span>Activate email nurture sequence for trial-to-paid conversion</div>
+                  </div>
+                </div>
+                <div class="month-card">
+                  <div class="month-header">
+                    <div class="month-badge">90</div>
+                    <div class="month-title-wrap">
+                      <div class="month-phase">Month 03</div>
+                      <div class="month-name">Scale</div>
+                    </div>
+                  </div>
+                  <div class="month-tasks">
+                    <div class="month-task"><span class="task-dot"></span>Publish cornerstone whitepaper: "The State of Business Finance for European Scale-ups 2025"</div>
+                    <div class="month-task"><span class="task-dot"></span>Repurpose into 12 LinkedIn posts, 3 infographics, 1 gated landing page</div>
+                    <div class="month-task"><span class="task-dot"></span>Performance review: what's driving signups vs. what's just driving noise</div>
+                    <div class="month-task"><span class="task-dot"></span>Brief creative team on Q2 campaign concept based on 90-day learnings</div>
+                    <div class="month-task"><span class="task-dot"></span>Set up monthly PMM brief with Product on customer language and buying blockers</div>
+                  </div>
+                </div>
+                <div class="outcome-strip">
+                  <div>
+                    <div class="outcome-item-label">Keyword rankings</div>
+                    <div class="outcome-item-val">20+</div>
+                    <div class="outcome-item-note">New page-one positions</div>
+                  </div>
+                  <div>
+                    <div class="outcome-item-label">Assets shipped</div>
+                    <div class="outcome-item-val">30+</div>
+                    <div class="outcome-item-note">SEO, social, sales</div>
+                  </div>
+                  <div>
+                    <div class="outcome-item-label">Case studies</div>
+                    <div class="outcome-item-val">3</div>
+                    <div class="outcome-item-note">One per ICP</div>
+                  </div>
+                  <div>
+                    <div class="outcome-item-label">Variants tested</div>
+                    <div class="outcome-item-val">6</div>
+                    <div class="outcome-item-note">Winner locked day 90</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CONTENT SCREEN -->
+            <div class="screen" id="screen-content">
+              <div class="app-screen-header">
+                <button class="back-btn" onclick="goBack()">‹</button>
+                <div class="screen-title">Content Engine</div>
+              </div>
+              <div class="app-content">
+
+                <div class="cal-item-card">
+                  <div class="cal-item-header">
+                    <div class="cal-item-week">Week 1</div>
+                    <div class="cal-item-dates">Days 1–7</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge seo">SEO</div>
+                    <div class="cal-row-text">Revolut Business vs Wise comparison page — targets high-intent switcher query</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge social">LinkedIn</div>
+                    <div class="cal-row-text">"68M personal users. 767K businesses. Here's why that gap matters."</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge content">Content</div>
+                    <div class="cal-row-text">Customer case study: ops-led, FX savings angle, 3 hard numbers in the lede</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge thought">Thought Leadership</div>
+                    <div class="cal-row-text">James Gibson: "What I've learned running the fastest-growing B2B fintech in Europe"</div>
+                  </div>
+                </div>
+
+                <div class="cal-item-card">
+                  <div class="cal-item-header">
+                    <div class="cal-item-week">Week 2</div>
+                    <div class="cal-item-dates">Days 8–14</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge seo">SEO</div>
+                    <div class="cal-row-text">"Multi-currency business account for European scale-ups" — long-tail landing page</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge social">LinkedIn</div>
+                    <div class="cal-row-text">"The 3 things finance leads worry about before switching banks" — objection buster</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge content">Content</div>
+                    <div class="cal-row-text">Repurpose week-1 case study into 3 LinkedIn carousels and 1 email</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge thought">Thought Leadership</div>
+                    <div class="cal-row-text">"What most B2B fintechs get wrong about messaging to founders"</div>
+                  </div>
+                </div>
+
+                <div class="cal-item-card">
+                  <div class="cal-item-header">
+                    <div class="cal-item-week">Week 3</div>
+                    <div class="cal-item-dates">Days 15–21</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge seo">SEO</div>
+                    <div class="cal-row-text">FX savings calculator page — converts curiosity into account-opening intent</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge social">LinkedIn</div>
+                    <div class="cal-row-text">"How Audi F1 Team runs their finances on Revolut Business" — F1 deal as trust signal</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge content">Content</div>
+                    <div class="cal-row-text">Whitepaper section 1: European scale-up banking habits — survey data</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge thought">Thought Leadership</div>
+                    <div class="cal-row-text">Op-ed pitch to Sifted / TechCrunch: "Why B2B fintechs are still marketing like it's 2019"</div>
+                  </div>
+                </div>
+
+                <div class="cal-item-card">
+                  <div class="cal-item-header">
+                    <div class="cal-item-week">Week 4</div>
+                    <div class="cal-item-dates">Days 22–30</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge seo">SEO</div>
+                    <div class="cal-row-text">"Best business account for startups in [market]" — local SEO for UK, Spain, Poland</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge social">LinkedIn</div>
+                    <div class="cal-row-text">Month-end performance recap: what worked, what didn't, what's next</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge content">Content</div>
+                    <div class="cal-row-text">Gated whitepaper goes live: "The State of Business Finance for European Scale-ups"</div>
+                  </div>
+                  <div class="cal-row-item">
+                    <div class="cal-badge thought">Thought Leadership</div>
+                    <div class="cal-row-text">Leadership AMA: "Ask me anything about scaling B2B fintech across 40 markets"</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- PROFILE SCREEN -->
+            <div class="screen" id="screen-profile">
+              <div class="profile-header">
+                <div class="profile-avatar">BK</div>
+                <div class="profile-name">Bhanu Kumar</div>
+                <div class="profile-title">Product Marketing Manager</div>
+                <div class="profile-badge">
+                  <div class="profile-badge-dot"></div>
+                  <div class="profile-badge-text">Available for PMM roles</div>
+                </div>
+              </div>
+
+              <div class="profile-stat-grid">
+                <div class="profile-stat">
+                  <div class="profile-stat-val">6+</div>
+                  <div class="profile-stat-label">POW pieces built across fintech</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-val">3+</div>
+                  <div class="profile-stat-label">Full GTM strategies end-to-end</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-val">B2B</div>
+                  <div class="profile-stat-label">Every project: multi-buyer, multi-market</div>
+                </div>
+                <div class="profile-stat">
+                  <div class="profile-stat-val">×1</div>
+                  <div class="profile-stat-label">Company this POW was built for</div>
+                </div>
+              </div>
+
+              <div class="profile-section">
+                <a class="feed-item" href="https://bhanuexcalibur.github.io/RelayFi_PoW/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--w04);">
+                  <div class="feed-icon">🏦</div>
+                  <div class="feed-info"><div class="feed-name">Relay Financial</div><div class="feed-sub">B2B Fintech · GTM & Cross-sell</div></div>
+                  <div class="feed-right"><div class="feed-val" style="color:var(--lime)">→</div></div>
+                </a>
+                <a class="feed-item" href="https://bhanuexcalibur.github.io/Boundless-PoW/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--w04);">
+                  <div class="feed-icon">🔐</div>
+                  <div class="feed-info"><div class="feed-name">Boundless</div><div class="feed-sub">Compliance SaaS · Multi-buyer positioning</div></div>
+                  <div class="feed-right"><div class="feed-val" style="color:var(--lime)">→</div></div>
+                </a>
+                <a class="feed-item" href="https://bhanuexcalibur.github.io/Altitude_LandingPage/" target="_blank" rel="noopener" style="text-decoration:none;display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--w04);">
+                  <div class="feed-icon">🪙</div>
+                  <div class="feed-info"><div class="feed-name">Altitude</div><div class="feed-sub">Fintech Infrastructure · Landing page</div></div>
+                  <div class="feed-right"><div class="feed-val" style="color:var(--lime)">→</div></div>
+                </a>
+              </div>
+
+              <div class="profile-closing">
+                <p>Revolut Business is at the exact inflection point where marketing stops being a support function and starts being a growth engine. The product is ready. The distribution is there. What's missing is the narrative infrastructure to convert all of it into market dominance.</p>
+                <p>That's the work I do. And I built this entire POW to show you — not just tell you — what that looks like in practice.</p>
+              </div>
+
+              <div class="profile-cta-block">
+                <a class="profile-cta primary" href="mailto:bhanukumar0902@gmail.com">Get in touch</a>
+                <a class="profile-cta ghost" href="https://drive.google.com/file/d/1sv2uWnJXyONE0Ifrm53Ys5xKCibXXtLN/view" target="_blank" rel="noopener">View Resume</a>
+                <a class="profile-cta ghost" href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">LinkedIn</a>
+              </div>
+
+            </div>
+
+          </div><!-- /screens -->
+
+          <!-- BOTTOM NAV -->
+          <div class="bottom-nav">
+            <button class="nav-item active" id="nav-home" onclick="navTo('home',this)">
+              <div class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/>
+                  <path d="M9 21V12h6v9"/>
+                </svg>
+              </div>
+              <div class="nav-label">Home</div>
+            </button>
+            <button class="nav-item" id="nav-positioning" onclick="navTo('positioning',this)">
+              <div class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </div>
+              <div class="nav-label">Positioning</div>
+            </button>
+            <button class="nav-item" id="nav-gtm" onclick="navTo('gtm',this)">
+              <div class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div class="nav-label">GTM</div>
+            </button>
+            <button class="nav-item" id="nav-content" onclick="navTo('content',this)">
+              <div class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                  <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+                </svg>
+              </div>
+              <div class="nav-label">Content</div>
+            </button>
+            <button class="nav-item" id="nav-profile" onclick="navTo('profile',this)">
+              <div class="nav-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="4"/>
+                  <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                </svg>
+              </div>
+              <div class="nav-label">Profile</div>
+            </button>
+          <div class="home-indicator"></div>
+
+        </div><!-- /app-screen -->
+      </div><!-- /phone -->
+    </div><!-- /phone-wrap -->
+    </div><!-- /phone-scaler -->
+
+  </div><!-- /phone-stage -->
+
+  <!-- HINT LINE -->
+  <div class="phone-hint">
+    <span class="phone-hint-icon">👆</span>
+    Tap any section inside the app to explore
+  </div>
+
+  <!-- PAGE FOOTER -->
+  <div class="page-footer">
+    <div class="page-footer-sep"></div>
+    <div class="page-footer-name">Bhanu Kumar <span class="page-footer-excalibur">(Excalibur)</span></div>
+    <div class="page-footer-sub">Product Marketing · bhanukumar0902@gmail.com</div>
+    <div class="page-footer-links">
+      <a class="page-footer-link" href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="page-footer-link" href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">X / Twitter</a>
+      <a class="page-footer-link" href="https://drive.google.com/file/d/1sv2uWnJXyONE0Ifrm53Ys5xKCibXXtLN/view" target="_blank" rel="noopener">Resume</a>
+      <a class="page-footer-link p" href="mailto:bhanukumar0902@gmail.com">Get in touch</a>
+    </div>
+  </div>
+
+  <!-- FULL BRIEF OVERLAY -->
+  <div class="brief-overlay" id="brief-overlay" onclick="closeBriefOutside(event)">
+    <div class="brief-panel" id="brief-panel">
+
+      <div class="brief-topbar">
+        <div class="brief-topbar-left">
+          <button class="brief-back" onclick="closeBrief()">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M11.5 7h-9M5.5 10L2.5 7l3-3" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to app
+          </button>
+          <div class="brief-topbar-info">
+            <div class="brief-topbar-title">The Full Brief</div>
+            <div class="brief-topbar-sub">Bhanu Kumar · PMM candidate · Revolut Business</div>
+          </div>
+        </div>
+        <button class="brief-close" onclick="closeBrief()">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 2l12 12M14 2L2 14" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="brief-body">
+
+        <!-- DIAGNOSIS -->
+        <div class="brief-section">
+          <div class="brief-section-label">01 / Diagnosis</div>
+          <h2 class="brief-section-title">The product is winning.<br>The narrative is catching up.</h2>
+          <p class="brief-section-sub">Before building anything, you need to understand what's actually happening. Here's what the data says about where Revolut Business stands today.</p>
+
+          <div class="brief-cards">
+            <div class="brief-card red">
+              <div class="brief-card-num red">68M</div>
+              <div class="brief-card-unit">Personal users</div>
+              <div class="brief-card-title">The consumer-to-business bridge is the highest-ROI GTM motion no one is fully running</div>
+              <div class="brief-card-body">68 million people trust Revolut with their salary, their travel, their investments. Only 767K of them use it for their business. That's not a product problem. That's a marketing problem.</div>
+              <div class="brief-card-pill">The bridge from personal to professional is where the real growth is hiding.</div>
+            </div>
+            <div class="brief-card amber">
+              <div class="brief-card-num amber">#3</div>
+              <div class="brief-card-unit">Search visibility</div>
+              <div class="brief-card-title">Wise and Stripe rank above Revolut Business for core B2B fintech search queries</div>
+              <div class="brief-card-body">When a founder Googles "best business account for international payments," Wise shows up first. The product is better. The content footprint isn't.</div>
+              <div class="brief-card-pill">A targeted SEO strategy could close this gap in 90 days.</div>
+            </div>
+            <div class="brief-card blue">
+              <div class="brief-card-num blue">15%</div>
+              <div class="brief-card-unit">Of group revenue</div>
+              <div class="brief-card-title">Growing 33% YoY but still only 15% of total Revolut revenue</div>
+              <div class="brief-card-body">The B2B side just crossed $1bn in annualised revenue. The ambition is there. The marketing infrastructure to match it isn't fully built yet.</div>
+              <div class="brief-card-pill">This is where a PMM with real GTM instinct has disproportionate impact.</div>
+            </div>
+          </div>
+
+          <div class="brief-callout">
+            <div class="brief-callout-tag">The core tension</div>
+            <div class="brief-callout-title">Revolut Business is winning on product. It's leaving the narrative on the table.</div>
+            <div class="brief-callout-body">The Audi F1 partnership. The UK banking licence. POS for hospitality. Multi-currency payroll. These are genuinely great product stories. But ask any SMB owner in London or Berlin which fintech they'd use to run their business and most still say Wise or their legacy bank. <strong>That's the gap the PMM is hired to close.</strong> Not with more features. With a cleaner story, sharper positioning, and a content engine that puts Revolut Business in the right rooms before the sales team ever shows up.</div>
+          </div>
+        </div>
+
+        <!-- POSITIONING -->
+        <div class="brief-section">
+          <div class="brief-section-label">02 / Positioning Reframe</div>
+          <h2 class="brief-section-title">Functional messaging won't win<br>a trust-driven category.</h2>
+          <p class="brief-section-sub">Revolut Business currently leads with features. But the real buying decision in B2B fintech is about trust, not capability. Here's what a positioning shift looks like across 3 buyer types.</p>
+
+          <div class="brief-persona">
+            <div class="brief-persona-label">Persona 01 — The Solo Founder</div>
+            <div class="brief-compare">
+              <div class="brief-compare-col">
+                <div class="brief-compare-hdr before">Before</div>
+                <div class="brief-compare-tag">Headline</div>
+                <div class="brief-compare-text">"Open a free business account in minutes."</div>
+                <div class="brief-compare-tag" style="margin-top:12px">Value prop</div>
+                <div class="brief-compare-text">Multi-currency accounts. Expense cards. International payments at interbank rates.</div>
+                <div class="brief-compare-tag" style="margin-top:12px">CTA</div>
+                <div class="brief-compare-text">"Open an account"</div>
+              </div>
+              <div class="brief-compare-col after">
+                <div class="brief-compare-hdr after">After</div>
+                <div class="brief-compare-tag">Headline</div>
+                <div class="brief-compare-text">"You already trust us with your money. Now let your business do the same."</div>
+                <div class="brief-compare-tag" style="margin-top:12px">Value prop</div>
+                <div class="brief-compare-text">You built your business to move fast. Your banking should too. Revolut Business is the only account that already knows how you think about money, because 68 million people just like you use it every day.</div>
+                <div class="brief-compare-tag" style="margin-top:12px">CTA</div>
+                <div class="brief-compare-text">"Bring your business in" — mirrors the register of a founder who already has the app</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-persona">
+            <div class="brief-persona-label">Persona 02 — The Finance Lead</div>
+            <div class="brief-compare">
+              <div class="brief-compare-col">
+                <div class="brief-compare-hdr before">Before</div>
+                <div class="brief-compare-tag">Headline</div>
+                <div class="brief-compare-text">"Manage team spending with Revolut Business."</div>
+                <div class="brief-compare-tag" style="margin-top:12px">Value prop</div>
+                <div class="brief-compare-text">Expense cards, spend controls, real-time visibility. Built for growing teams.</div>
+                <div class="brief-compare-tag" style="margin-top:12px">CTA</div>
+                <div class="brief-compare-text">"Get started for free"</div>
+              </div>
+              <div class="brief-compare-col after">
+                <div class="brief-compare-hdr after">After</div>
+                <div class="brief-compare-tag">Headline</div>
+                <div class="brief-compare-text">"Your team is in 6 countries. Your finances should be too."</div>
+                <div class="brief-compare-tag" style="margin-top:12px">Value prop</div>
+                <div class="brief-compare-text">Finance leads at scale-ups spend 40% of their time chasing receipts and reconciling FX. Revolut Business handles the infrastructure so your team can focus on strategy.</div>
+                <div class="brief-compare-tag" style="margin-top:12px">CTA</div>
+                <div class="brief-compare-text">"See how teams like yours use it" — social proof first, friction second</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-persona">
+            <div class="brief-persona-label">Persona 03 — The Ops Manager</div>
+            <div class="brief-compare">
+              <div class="brief-compare-col">
+                <div class="brief-compare-hdr before">Before</div>
+                <div class="brief-compare-tag">Headline</div>
+                <div class="brief-compare-text">"Send money globally at the real exchange rate."</div>
+                <div class="brief-compare-tag" style="margin-top:12px">Value prop</div>
+                <div class="brief-compare-text">International transfers in 25+ currencies. Low fees. Fast settlement.</div>
+                <div class="brief-compare-tag" style="margin-top:12px">CTA</div>
+                <div class="brief-compare-text">"Open an account"</div>
+              </div>
+              <div class="brief-compare-col after">
+                <div class="brief-compare-hdr after">After</div>
+                <div class="brief-compare-tag">Headline</div>
+                <div class="brief-compare-text">"Pay your suppliers in Vietnam, Germany, and Brazil before lunch."</div>
+                <div class="brief-compare-tag" style="margin-top:12px">Value prop</div>
+                <div class="brief-compare-text">Ops people don't have time to navigate SWIFT delays and hidden FX markups. Revolut Business is built for the payment volume where every hour of delay costs real money.</div>
+                <div class="brief-compare-tag" style="margin-top:12px">CTA</div>
+                <div class="brief-compare-text">"Calculate what you're losing to FX fees" — turns the visit into a value moment before signup</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GTM -->
+        <div class="brief-section">
+          <div class="brief-section-label">03 / GTM Blueprint</div>
+          <h2 class="brief-section-title">90 days to make Revolut Business<br>the default for modern teams.</h2>
+          <p class="brief-section-sub">Focused on multi-currency payments and global team finance. The segment most aligned with Revolut Business's growth markets.</p>
+
+          <div class="brief-months">
+            <div class="brief-month">
+              <div class="brief-month-header">
+                <div class="brief-month-dot blue">30</div>
+                <div>
+                  <div class="brief-month-phase">Month 01</div>
+                  <div class="brief-month-name">Foundation</div>
+                </div>
+              </div>
+              <ul class="brief-tasks">
+                <li>ICP deep-dive: interview 10 current business customers across founder, finance, and ops roles</li>
+                <li>Competitive message audit across Wise, Stripe, Monzo Business, HSBC Kinetic</li>
+                <li>SEO gap analysis: find 20 high-intent queries where Revolut Business isn't ranking</li>
+                <li>Align with Sales and CX on the top 3 objections in the sales cycle</li>
+                <li>Draft positioning platform and test 2 variants with a small paid audience</li>
+              </ul>
+            </div>
+            <div class="brief-month">
+              <div class="brief-month-header">
+                <div class="brief-month-dot lime">60</div>
+                <div>
+                  <div class="brief-month-phase">Month 02</div>
+                  <div class="brief-month-name">Launch</div>
+                </div>
+              </div>
+              <ul class="brief-tasks">
+                <li>Publish 4 SEO-targeted landing pages: global payroll, multi-currency, FX savings, team expenses</li>
+                <li>Ship first customer case study: operations-led, heavy on numbers, written for the finance lead ICP</li>
+                <li>Launch LinkedIn thought leadership series for Revolut Business leadership team</li>
+                <li>Build Sales enablement deck with updated messaging and objection handling</li>
+                <li>Activate email nurture sequence for trial-to-paid conversion</li>
+              </ul>
+            </div>
+            <div class="brief-month">
+              <div class="brief-month-header">
+                <div class="brief-month-dot green">90</div>
+                <div>
+                  <div class="brief-month-phase">Month 03</div>
+                  <div class="brief-month-name">Scale</div>
+                </div>
+              </div>
+              <ul class="brief-tasks">
+                <li>Publish cornerstone whitepaper: "The State of Business Finance for European Scale-ups 2025"</li>
+                <li>Repurpose into 12 LinkedIn posts, 3 infographics, 1 gated landing page</li>
+                <li>Performance review: what's driving signups vs. what's driving noise</li>
+                <li>Brief creative team on Q2 campaign concept based on 90-day learnings</li>
+                <li>Set up monthly PMM brief with Product on customer language and buying blockers</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="brief-outcomes">
+            <div class="brief-outcome-item">
+              <div class="brief-outcome-val">20+</div>
+              <div class="brief-outcome-label">New page-one keyword rankings</div>
+            </div>
+            <div class="brief-outcome-item">
+              <div class="brief-outcome-val">30+</div>
+              <div class="brief-outcome-label">Content assets shipped</div>
+            </div>
+            <div class="brief-outcome-item">
+              <div class="brief-outcome-val">3</div>
+              <div class="brief-outcome-label">Customer case studies, one per ICP</div>
+            </div>
+            <div class="brief-outcome-item">
+              <div class="brief-outcome-val">6</div>
+              <div class="brief-outcome-label">Positioning variants tested, winner locked day 90</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENT ENGINE -->
+        <div class="brief-section">
+          <div class="brief-section-label">04 / Content Engine</div>
+          <h2 class="brief-section-title">A content plan is only as good as<br>the logic behind each piece.</h2>
+          <p class="brief-section-sub">A mock 30-day editorial calendar for Revolut Business, with the strategic intent behind every slot. Nothing here just to fill space.</p>
+
+          <div class="brief-cal">
+            <div class="brief-cal-row header">
+              <div class="brief-cal-cell wk">Week</div>
+              <div class="brief-cal-cell">SEO / Web</div>
+              <div class="brief-cal-cell">LinkedIn</div>
+              <div class="brief-cal-cell">Long-form</div>
+              <div class="brief-cal-cell">Thought Leadership</div>
+            </div>
+            <div class="brief-cal-row">
+              <div class="brief-cal-cell wk"><span class="brief-wk-num">W1</span><span class="brief-wk-sub">Days 1–7</span></div>
+              <div class="brief-cal-cell"><span class="brief-badge seo">SEO</span>Revolut Business vs Wise comparison page — targets high-intent switcher query</div>
+              <div class="brief-cal-cell"><span class="brief-badge social">Social</span>"68M personal users. 767K businesses. Here's why that gap matters."</div>
+              <div class="brief-cal-cell"><span class="brief-badge content">Content</span>Customer case study: ops-led, FX savings angle, 3 hard numbers in the lede</div>
+              <div class="brief-cal-cell"><span class="brief-badge thought">TL</span>James Gibson: "What I've learned running the fastest-growing B2B fintech in Europe"</div>
+            </div>
+            <div class="brief-cal-row">
+              <div class="brief-cal-cell wk"><span class="brief-wk-num">W2</span><span class="brief-wk-sub">Days 8–14</span></div>
+              <div class="brief-cal-cell"><span class="brief-badge seo">SEO</span>"Multi-currency business account for European scale-ups" — long-tail landing page</div>
+              <div class="brief-cal-cell"><span class="brief-badge social">Social</span>"The 3 things finance leads worry about before switching banks" — objection buster</div>
+              <div class="brief-cal-cell"><span class="brief-badge content">Content</span>Repurpose week-1 case study into 3 LinkedIn carousels and 1 email</div>
+              <div class="brief-cal-cell"><span class="brief-badge thought">TL</span>"What most B2B fintechs get wrong about messaging to founders"</div>
+            </div>
+            <div class="brief-cal-row">
+              <div class="brief-cal-cell wk"><span class="brief-wk-num">W3</span><span class="brief-wk-sub">Days 15–21</span></div>
+              <div class="brief-cal-cell"><span class="brief-badge seo">SEO</span>FX savings calculator page — converts curiosity into account-opening intent</div>
+              <div class="brief-cal-cell"><span class="brief-badge social">Social</span>"How Audi F1 Team runs their finances on Revolut Business" — F1 deal as trust signal</div>
+              <div class="brief-cal-cell"><span class="brief-badge content">Content</span>Whitepaper section 1: European scale-up banking habits — survey data</div>
+              <div class="brief-cal-cell"><span class="brief-badge thought">TL</span>Op-ed pitch to Sifted / TechCrunch: "Why B2B fintechs are still marketing like it's 2019"</div>
+            </div>
+            <div class="brief-cal-row">
+              <div class="brief-cal-cell wk"><span class="brief-wk-num">W4</span><span class="brief-wk-sub">Days 22–30</span></div>
+              <div class="brief-cal-cell"><span class="brief-badge seo">SEO</span>"Best business account for startups in [market]" — local SEO for UK, Spain, Poland</div>
+              <div class="brief-cal-cell"><span class="brief-badge social">Social</span>Month-end performance recap: what worked, what didn't, what's next</div>
+              <div class="brief-cal-cell"><span class="brief-badge content">Content</span>Gated whitepaper goes live: "The State of Business Finance for European Scale-ups"</div>
+              <div class="brief-cal-cell"><span class="brief-badge thought">TL</span>Leadership AMA: "Ask me anything about scaling B2B fintech across 40 markets"</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CLOSER -->
+        <div class="brief-section brief-closer">
+          <div class="brief-section-label">05 / Why Me</div>
+          <h2 class="brief-section-title">Why I want to build this at Revolut.</h2>
+          <p class="brief-closer-body">Revolut Business is at the exact inflection point where marketing stops being a support function and starts being a growth engine. The product is ready. The distribution is there. What's missing is the narrative infrastructure to convert all of it into market dominance.</p>
+          <p class="brief-closer-body">That's the work I do. And I built this entire POW to show you — not just tell you — what that looks like in practice.</p>
+          <div class="brief-closer-actions">
+            <a class="brief-cta-primary" href="mailto:bhanukumar0902@gmail.com">Get in touch</a>
+            <a class="brief-cta-ghost" href="https://drive.google.com/file/d/1sv2uWnJXyONE0Ifrm53Ys5xKCibXXtLN/view" target="_blank" rel="noopener">View Resume</a>
+            <a class="brief-cta-ghost" href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+
+      </div><!-- /brief-body -->
+    </div><!-- /brief-panel -->
+  </div><!-- /brief-overlay -->
+
+</div><!-- /page -->
+
+<script>
+// Full brief overlay
+function openBrief() {
+  const overlay = document.getElementById('brief-overlay');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('topbar').style.display = 'none';
+}
+function closeBrief() {
+  const overlay = document.getElementById('brief-overlay');
+  overlay.classList.remove('open');
+  document.body.style.overflow = '';
+  document.getElementById('topbar').style.display = '';
+}
+function closeBriefOutside(e) {
+  if (e.target === document.getElementById('brief-overlay')) closeBrief();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBrief(); });
+
+// Splash screen
+const splash = document.getElementById('splash');
+setTimeout(() => {
+  splash.classList.add('hiding');
+  setTimeout(() => splash.classList.add('done'), 480);
+}, 2800);
+
+// Dynamic greeting
+function setGreeting() {
+  const h = new Date().getHours();
+  const greet = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  const el = document.getElementById('greeting');
+  if (el) el.textContent = greet + ' 👋';
+}
+setGreeting();
+
+// Live clock
+function tick() {
+  const d = new Date();
+  const h = d.getHours().toString().padStart(2,'0');
+  const m = d.getMinutes().toString().padStart(2,'0');
+  document.getElementById('clock').textContent = h + ':' + m;
+}
+tick();
+setInterval(tick, 30000);
+
+// Nav scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('topbar').classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// Screen navigation
+let history = ['home'];
+const screenMap = {
+  home: 'screen-home',
+  diagnosis: 'screen-diagnosis',
+  positioning: 'screen-positioning',
+  gtm: 'screen-gtm',
+  content: 'screen-content',
+  profile: 'screen-profile'
+};
+const navMap = {
+  home: 'nav-home',
+  positioning: 'nav-positioning',
+  gtm: 'nav-gtm',
+  content: 'nav-content',
+  profile: 'nav-profile'
+};
+
+function showScreen(id, animate) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active', 'slide-in'));
+  const target = document.getElementById(screenMap[id]);
+  if (!target) return;
+  target.classList.add('active');
+  if (animate) {
+    target.classList.add('slide-in');
+    setTimeout(() => target.classList.remove('slide-in'), 300);
+  }
+  target.scrollTop = 0;
+}
+
+function setNavActive(btn) {
+  if (!btn) return;
+  document.querySelectorAll('.nav-item').forEach(n => {
+    n.classList.remove('active');
+    const svg = n.querySelector('svg');
+    if (svg) svg.setAttribute('stroke', 'rgba(255,255,255,0.4)');
+  });
+  btn.classList.add('active');
+  const svg = btn.querySelector('svg');
+  if (svg) svg.setAttribute('stroke', 'var(--lime)');
+}
+
+function navTo(id, btn) {
+  history = [id];
+  showScreen(id, false);
+  setNavActive(btn);
+}
+
+function goTo(id) {
+  history.push(id);
+  showScreen(id, true);
+  if (navMap[id]) {
+    setNavActive(document.getElementById(navMap[id]));
+  }
+}
+
+function goBack() {
+  if (history.length > 1) {
+    history.pop();
+    const prev = history[history.length - 1];
+    showScreen(prev, false);
+    if (navMap[prev]) {
+      setNavActive(document.getElementById(navMap[prev]));
+    }
+  }
+}
+
+// Persona tabs (positioning screen)
+function switchTab(btn, panelId) {
+  document.querySelectorAll('.persona-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  ['p-founder', 'p-finance', 'p-ops'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = id === panelId ? 'block' : 'none';
+  });
+}
+
+// Set home nav icon to lime on load
+window.addEventListener('load', () => {
+  const homeBtn = document.getElementById('nav-home');
+  if (homeBtn) {
+    const svg = homeBtn.querySelector('svg');
+    if (svg) svg.setAttribute('stroke', 'var(--lime)');
+  }
+});
+</script>
+</body>
+</html>
